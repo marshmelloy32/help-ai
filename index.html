@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ — помощник программиста</title>
+<style>
+  :root {
+    --teal: #1f4e5f;
+    --teal-soft: #e8f1f3;
+    --sand: #f7f3ea;
+    --amber: #c8792b;
+    --text: #243a43;
+    --muted: #5d737b;
+    --line: #cfdde1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: var(--sand);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--teal);
+    color: #fff;
+    padding: 56px 16px 64px;
+    text-align: center;
+  }
+  header p.kicker {
+    margin: 0 0 12px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfe3e8;
+  }
+  header h1 {
+    margin: 0 auto 16px;
+    max-width: 720px;
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.2;
+  }
+  header p.lead {
+    margin: 0 auto;
+    max-width: 640px;
+    font-size: 18px;
+    color: #e3eef1;
+  }
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 16px;
+    max-width: 960px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  nav a {
+    display: block;
+    padding: 14px 0;
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 16px;
+  }
+  nav a:hover { color: var(--amber); }
+  main { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+  section { padding-top: 48px; }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: var(--teal);
+  }
+  .sub { margin: 0 0 24px; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 19px; color: var(--teal); }
+  .card p { margin: 0; font-size: 16px; }
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .compare div {
+    background: var(--teal-soft);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .compare h3 { margin: 0 0 8px; color: var(--teal); font-size: 19px; }
+  .compare ul { margin: 0; padding-left: 20px; }
+  .compare li { margin-bottom: 6px; }
+  .check {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .check label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 17px;
+  }
+  .check label:last-of-type { border-bottom: none; }
+  .check input {
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    accent-color: var(--teal);
+    flex: none;
+  }
+  .bar {
+    height: 12px;
+    background: var(--teal-soft);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 16px 0 8px;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--amber);
+    transition: width 0.3s ease;
+  }
+  #status { margin: 0; font-size: 17px; color: var(--teal); }
+  button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    background: var(--teal);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { background: #17404f; }
+  footer {
+    background: var(--teal);
+    color: #cfe3e8;
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Индивидуальный проект по информатике</p>
+  <h1>Искусственный интеллект — помощник программиста</h1>
+  <p class="lead">Нейросеть быстро пишет код, но отвечает за результат всё равно человек. Короткая памятка о том, где ИИ помогает и как проверять его работу.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="#help">Где помогает</a></li>
+    <li><a href="#pros">Плюсы и риски</a></li>
+    <li><a href="#check">Чек-лист</a></li>
+  </ul>
+</nav>
+<main>
+  <section id="help">
+    <h2>Где ИИ помогает</h2>
+    <p class="sub">Четыре задачи, с которыми нейросеть справляется лучше всего.</p>
+    <div class="grid">
+      <div class="card"><h3>Пишет код</h3><p>По описанию на русском языке создаёт функции, страницы и небольшие программы.</p></div>
+      <div class="card"><h3>Ищет ошибки</h3><p>Находит неверные условия, лишние шаги и места, где программа может упасть.</p></div>
+      <div class="card"><h3>Объясняет</h3><p>Разбирает чужой код по шагам простыми словами. Удобно при изучении языка.</p></div>
+      <div class="card"><h3>Переводит и тестирует</h3><p>Переписывает код на другой язык и составляет тесты для проверки.</p></div>
+    </div>
+  </section>
+
+  <section id="pros">
+    <h2>Плюсы и риски</h2>
+    <p class="sub">У помощника есть сильные и слабые стороны.</p>
+    <div class="compare">
+      <div>
+        <h3>Плюсы</h3>
+        <ul>
+          <li>Экономит время на типовых задачах</li>
+          <li>Отвечает в любое время</li>
+          <li>Помогает быстро разобраться в новой теме</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Риски</h3>
+        <ul>
+          <li>Может ошибиться и уверенно подать ошибку как верный ответ</li>
+          <li>Может предложить небезопасный код</li>
+          <li>Не заменяет понимание: код нужно уметь прочитать</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2>Чек-лист: проверь код от ИИ</h2>
+    <p class="sub">Отметь каждый пункт, прежде чем использовать готовый код.</p>
+    <div class="check">
+      <label><input type="checkbox"> Код запущен, и он работает без ошибок</label>
+      <label><input type="checkbox"> Проверены обычные и крайние случаи: ноль, пустой список, отрицательные числа</label>
+      <label><input type="checkbox"> Понятно, что делает каждая строка</label>
+      <label><input type="checkbox"> В коде нет паролей, ключей и личных данных</label>
+      <label><input type="checkbox"> Написаны тесты, и все они проходят</label>
+      <div class="bar"><span id="fill"></span></div>
+      <p id="status">Проверено: 0 из 5</p>
+      <button type="button" id="reset">Сбросить</button>
+    </div>
+  </section>
+</main>
+<footer>Страница создана нейросетью по запросу автора проекта. Санкт-Петербург, 2026</footer>
+<script>
+  const boxes = document.querySelectorAll('.check input');
+  const fill = document.getElementById('fill');
+  const status = document.getElementById('status');
+  function update() {
+    const done = [...boxes].filter(b => b.checked).length;
+    fill.style.width = (done / boxes.length * 100) + '%';
+    status.textContent = done === boxes.length
+      ? 'Всё проверено. Код можно использовать.'
+      : 'Проверено: ' + done + ' из ' + boxes.length;
+  }
+  boxes.forEach(b => b.addEventListener('change', update));
+  document.getElementById('reset').addEventListener('click', () => {
+    boxes.forEach(b => { b.checked = false; });
+    update();
+  });
+</script>
+</body>
+</html>
